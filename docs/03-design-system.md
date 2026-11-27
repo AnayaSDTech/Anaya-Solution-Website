@@ -352,3 +352,11 @@ The logo is original work created for this project. Before it is registered or u
 - Hero highlight text uses a slow animated gradient; section eyebrows have a flowing signal line. All animations stop for `prefers-reduced-motion`.
 - **Optional hero video:** add `video: { src: '/media/hero.mp4', poster: '/media/hero.jpg' }` to `home.hero` in `src/content/pages.js` and put the files in `public/media/`. Muted, looped, hidden for reduced motion. Keep it under ~3 MB (H.264 MP4, 1280–1920px wide, 10–20 s loop).
 - **Phones (< 768px):** card grids (capabilities, technology areas, overview, use cases, tech foundations, facts) render as open rows with dividers; domain panels use a coloured left rule. Product cards remain cards.
+
+## 14. Dark / light theme (2026-11-27)
+
+- **How it works:** `html[data-theme="light"]` switches the site to light; no attribute = dark (default brand look). In light mode the ink palette (`--color-ink-*`, `--color-slate-*`, `--color-white` = "strongest text") is swapped for light values in `src/styles/tokens.css`, and accents/domain colours shift one step darker for contrast on white. Every component uses tokens, so it flips automatically. Hard-coded dark values were converted to `color-mix(in srgb, var(--color-…) N%, transparent)`.
+- **Toggle:** `ThemeToggle` (sun/moon) in the header on every screen size, plus a labelled toggle in the mobile menu. Code: `src/lib/theme.js`.
+- **Persistence, no flash:** the choice is saved in `localStorage` (`anaya-theme`) and applied by an inline script in `<head>` before first paint. The browser bar colour (`theme-color`) follows the theme.
+- **Theme-aware visuals:** the logo renders both versions and CSS shows the right one; client logos switch from white to dark grey; SVG visuals and the canvas neural network use theme colours (the canvas redraws on theme change).
+- **Adding new styles:** use the tokens (`--surface`, `--text`, `--border`, `--color-ink-*`…), never fixed dark hex values, or the element won't follow the theme.

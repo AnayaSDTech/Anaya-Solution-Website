@@ -175,11 +175,11 @@
 }
 .tabsWrap::before {
   left: 0;
-  background: linear-gradient(90deg, rgb(5 7 13), transparent);
+  background: linear-gradient(90deg, var(--color-ink-950), transparent);
 }
 .tabsWrap::after {
   right: 0;
-  background: linear-gradient(-90deg, rgb(5 7 13), transparent);
+  background: linear-gradient(-90deg, var(--color-ink-950), transparent);
 }
 .tabs {
   display: flex;
@@ -204,7 +204,7 @@
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
-  background: rgb(17 24 41 / 0.7);
+  background: color-mix(in srgb, var(--color-ink-800) 70%, transparent);
   color: var(--text-muted);
   font-size: 0.875rem;
   font-weight: 500;
@@ -229,7 +229,7 @@
   color: var(--text-strong);
   border-color: transparent;
   background:
-    linear-gradient(rgb(17 24 41), rgb(17 24 41)) padding-box,
+    linear-gradient(var(--color-ink-800), var(--color-ink-800)) padding-box,
     var(--gradient-signal) border-box;
   box-shadow: 0 6px 20px -8px rgb(79 125 255 / 0.6);
 }

@@ -11,10 +11,10 @@
     backdrop-filter var(--dur-base);
 }
 .solid {
-  background: rgb(5 7 13 / 0.82);
+  background: color-mix(in srgb, var(--color-ink-950) 82%, transparent);
   backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
-  border-bottom-color: rgb(255 255 255 / 0.08);
+  border-bottom-color: color-mix(in srgb, var(--color-white) 8%, transparent);
 }
 
 .bar {
@@ -107,10 +107,10 @@
   top: calc(100% - 1px);
   left: 0;
   right: 0;
-  background: rgb(10 15 28 / 0.97);
+  background: color-mix(in srgb, var(--color-ink-900) 97%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
 }
 .megaInner {
@@ -165,7 +165,7 @@
   transition: background-color var(--dur-fast);
 }
 .megaItem:hover {
-  background: rgb(255 255 255 / 0.04);
+  background: color-mix(in srgb, var(--color-white) 4%, transparent);
   text-decoration: none;
 }
 .megaIcon {
@@ -198,7 +198,7 @@
   gap: var(--space-3) var(--space-4);
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid rgb(255 255 255 / 0.08);
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   font-size: 0.8125rem;
 }
 .megaTechLabel {
@@ -244,7 +244,7 @@
   height: 44px;
   border-radius: var(--radius-md);
   color: var(--color-white);
-  border: 1px solid rgb(255 255 255 / 0.12);
+  border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
 }
 
 @media (min-width: 640px) {

@@ -1,0 +1,71 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  color: var(--text-strong);
+  transition:
+    border-color var(--dur-fast),
+    background-color var(--dur-fast);
+}
+.toggle:hover {
+  border-color: var(--card-hover-border);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+.icons {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+.icons svg {
+  position: absolute;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+/* Dark theme shows the sun (= "switch to light"); light theme shows the moon */
+.moon {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+.sun {
+  opacity: 1;
+}
+:global([data-theme='light']) .moon {
+  opacity: 1;
+  transform: none;
+}
+:global([data-theme='light']) .sun {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.6);
+}
+
+/* Labelled version (mobile menu) */
+.withLabel {
+  display: inline-flex;
+  gap: var(--space-3);
+  width: auto;
+  padding: 0 var(--space-4);
+  font-weight: 500;
+}
+.lightText {
+  display: none;
+}
+:global([data-theme='light']) .darkText {
+  display: none;
+}
+:global([data-theme='light']) .lightText {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icons svg {
+    transition: none;
+  }
+}

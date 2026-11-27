@@ -9,6 +9,7 @@ import './styles/index.css';
 
 import ErrorPage from '@/components/sections/ErrorPage';
 import { withBase } from '@/lib/base';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
 export const links = () => [
   { rel: 'icon', href: withBase('/favicon.svg'), type: 'image/svg+xml' },
@@ -17,11 +18,15 @@ export const links = () => [
 
 export function Layout({ children }) {
   return (
-    <html lang="en-GB">
+    // suppressHydrationWarning: the init script may add data-theme before React hydrates
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#05070D" />
+        <meta name="color-scheme" content="dark light" />
+        {/* Apply the saved theme before first paint (no flash of the wrong theme) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <Meta />
         <Links />
       </head>

@@ -9,7 +9,7 @@
   z-index: 5;
   margin-inline: calc(-1 * var(--gutter));
   padding: var(--space-3) var(--gutter);
-  background: rgb(5 7 13 / 0.94);
+  background: color-mix(in srgb, var(--color-ink-950) 94%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);

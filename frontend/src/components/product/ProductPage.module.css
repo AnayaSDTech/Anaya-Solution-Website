@@ -105,7 +105,7 @@
   position: sticky;
   top: var(--header-h);
   z-index: 20;
-  background: rgb(5 7 13 / 0.88);
+  background: color-mix(in srgb, var(--color-ink-950) 88%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-block: 1px solid var(--border);

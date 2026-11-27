@@ -8,7 +8,7 @@ import {
   Rocket, Target, Workflow, Compass, Code, Cloud,
   ArrowRight, ArrowUpRight, Menu, X, ChevronDown, Mail, Phone, MapPin, Briefcase,
   Check, Plus, Minus, Copy, SlidersHorizontal, Building2,
-  Landmark, CreditCard, Server, RotateCcw, ScrollText,
+  Landmark, CreditCard, Server, RotateCcw, ScrollText, Sun, Moon,
 } from 'lucide-react';
 
 export const icons = {
@@ -19,7 +19,7 @@ export const icons = {
   Rocket, Target, Workflow, Compass, Code, Cloud,
   ArrowRight, ArrowUpRight, Menu, X, ChevronDown, Mail, Phone, MapPin, Briefcase,
   Check, Plus, Minus, Copy, SlidersHorizontal, Building2,
-  Landmark, CreditCard, Server, RotateCcw, ScrollText,
+  Landmark, CreditCard, Server, RotateCcw, ScrollText, Sun, Moon,
 };
 
 export const iconNames = Object.keys(icons);

@@ -179,7 +179,7 @@ function Orbit({ g }) {
         })}
       </g>
       <circle r="44" fill="#4F7DFF" fillOpacity=".12" className={styles.pulse} />
-      <circle r="34" fill="#0a0f1c" stroke={`url(#${g})`} strokeWidth="3" />
+      <circle r="34" className={styles.nodeFill} stroke={`url(#${g})`} strokeWidth="3" />
       <text textAnchor="middle" dy="7" className={styles.core}>
         AI
       </text>
@@ -303,7 +303,7 @@ function Build({ g }) {
         const x = 136 + i * 80;
         return (
           <g key={s}>
-            <circle cx={x} cy="92" r="9" fill="#0a0f1c" stroke={`url(#${g})`} strokeWidth="2.5" />
+            <circle cx={x} cy="92" r="9" className={styles.nodeFill} stroke={`url(#${g})`} strokeWidth="2.5" />
             <circle cx={x} cy="92" r="4" fill="#22D3B6" className={styles.stage} style={{ animationDelay: `${i * 0.6}s` }} />
             <text x={x} y="126" textAnchor="middle" className={styles.label}>
               {s}

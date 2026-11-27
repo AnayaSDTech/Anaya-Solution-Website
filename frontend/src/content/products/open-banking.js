@@ -2,7 +2,7 @@
 // Every statement below is backed by the code or the requirements documents. See docs/09-products.md.
 const product = {
   slug: 'open-banking',
-  name: 'ANAYA Open Banking',
+  name: 'Linqora', // [TEMPORARY NAME] working name, to be confirmed by ANAYA
   tagline: 'Connect bank accounts and initiate payments through UK Open Banking, without ever touching a password.',
   summary:
     'A UK Open Banking platform for account information and payment initiation, with bank-hosted consent, a consent dashboard and a tamper-evident audit trail.',
@@ -22,7 +22,7 @@ const product = {
     problem:
       'People and businesses hold accounts with several banks, and moving money usually means logging in to each one. Older aggregation methods asked customers to hand over their bank login details, which is insecure and no longer acceptable under UK rules.',
     approach:
-      'ANAYA Open Banking connects to banks through their official UK Open Banking APIs. Customers sign in and approve access on their own bank’s website; the platform only receives a time-limited token, never their credentials.',
+      'Linqora connects to banks through their official UK Open Banking APIs. Customers sign in and approve access on their own bank’s website; the platform only receives a time-limited token, never their credentials.',
     outcome:
       'Customers see their accounts in one place and can pay directly from their bank account, while the operator keeps a clear, auditable record of every consent and payment.',
   },
@@ -81,6 +81,7 @@ const product = {
   ],
 
   related: ['cdm'],
+  seo: { title: 'Linqora — UK Open Banking for accounts and payments' },
   cta: { demo: false },
   lastReviewed: '2026-11-18',
   contentOwner: 'TBC (product owner)', // internal only, not rendered

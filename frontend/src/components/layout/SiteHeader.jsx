@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { AnimatePresence, m } from 'motion/react';
 import Logo from './Logo';
 import MobileMenu from './MobileMenu';
+import ThemeToggle from './ThemeToggle';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { mainNav, headerCta } from '@/content/navigation';
@@ -180,6 +181,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className={styles.actions}>
+          <ThemeToggle className={styles.themeToggle} />
           <Button to={headerCta.to} iconRight="ArrowRight" className={styles.cta}>
             {headerCta.label}
           </Button>

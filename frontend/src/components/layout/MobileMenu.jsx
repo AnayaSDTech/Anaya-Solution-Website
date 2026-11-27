@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Link, NavLink } from 'react-router';
 import { AnimatePresence, m } from 'motion/react';
 import Logo from './Logo';
+import ThemeToggle from './ThemeToggle';
 import Button from '@/components/ui/Button';
 import Icon from '@/components/ui/Icon';
 import { mainNav, headerCta } from '@/content/navigation';
@@ -115,6 +116,7 @@ function MenuPanel({ onClose, columns }) {
       </nav>
 
       <div className={cx('container', styles.bottom)}>
+        <ThemeToggle withLabel className={styles.theme} />
         <Button to={headerCta.to} size="lg" iconRight="ArrowRight" className={styles.cta} onClick={onClose}>
           {headerCta.label}
         </Button>

@@ -9,6 +9,20 @@
   width: auto;
   aspect-ratio: 228 / 60;
 }
+.onLight {
+  display: none;
+}
+:global([data-theme='light']) .onDark {
+  display: none;
+}
+:global([data-theme='light']) .onLight {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .logo img {
+    height: 38px;
+  }
+}
 @media (max-width: 767px) {
   .logo img {
     height: 28px;

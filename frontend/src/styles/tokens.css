@@ -93,8 +93,8 @@
     --text: var(--color-slate-200);
     --text-strong: var(--color-white);
     --text-muted: var(--color-slate-400);
-    --border: rgb(255 255 255 / 0.08);
-    --border-strong: rgb(255 255 255 / 0.16);
+    --border: color-mix(in srgb, var(--color-white) 8%, transparent);
+    --border-strong: color-mix(in srgb, var(--color-white) 16%, transparent);
     --link: var(--color-accent);
     --accent-text: #7fa0ff;
     --icon-tile: rgb(79 125 255 / 0.12);
@@ -102,6 +102,42 @@
     --card-hover-shadow: 0 0 0 1px rgb(79 125 255 / 0.25), 0 20px 60px -20px rgb(79 125 255 / 0.35);
     --card-hover-border: rgb(79 125 255 / 0.45);
     color-scheme: dark;
+  }
+
+  /*
+   * Light theme (html[data-theme="light"]). The "ink" palette is swapped for
+   * light values, so every component built on the tokens (and on
+   * color-mix(var(--color-ink-*)/--color-white)) flips automatically.
+   * --color-white means "strongest text"; it becomes near-black here.
+   */
+  :root[data-theme='light'] {
+    --color-ink-950: #f7f8fc;
+    --color-ink-900: #eef1f7;
+    --color-ink-800: #ffffff;
+    --color-ink-700: #e3e7ef;
+    --color-ink-500: #c3cad8;
+    --color-slate-400: #5b6478;
+    --color-slate-200: #3d4659;
+    --color-white: #0b1020;
+
+    /* Accents a step darker so they read on white */
+    --color-accent-2: #0d9e87;
+    --gradient-signal: linear-gradient(120deg, #2f5bea 0%, #0d9e87 100%);
+    --color-domain-financial: #b7811c;
+    --color-domain-social: #8b4fe0;
+    --color-domain-security-trust: #0d9e87;
+  }
+  :root[data-theme='light'],
+  :root[data-theme='light'] [data-tone='ink'] {
+    --link: var(--color-accent-strong);
+    --accent-text: var(--color-accent-strong);
+    --icon-tile: rgb(47 91 234 / 0.08);
+    --card-shadow: 0 1px 2px rgb(11 16 32 / 0.05), 0 8px 24px -14px rgb(11 16 32 / 0.14);
+    --card-hover-shadow: 0 1px 2px rgb(11 16 32 / 0.06), 0 18px 40px -16px rgb(47 91 234 / 0.28);
+    --card-hover-border: rgb(47 91 234 / 0.45);
+    --border: rgb(11 16 32 / 0.1);
+    --border-strong: rgb(11 16 32 / 0.18);
+    color-scheme: light;
   }
 
   [data-tone='paper'] {

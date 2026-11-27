@@ -2,7 +2,7 @@
 // Every statement below is backed by the code or the architecture documents. See docs/09-products.md.
 const product = {
   slug: 'cdm',
-  name: 'ANAYA CDM',
+  name: 'Certivane', // [TEMPORARY NAME] working name for CDM, to be confirmed by ANAYA
   tagline: 'Certificate Deployment Manager: find, renew and deploy TLS certificates across your servers automatically.',
   summary:
     'Automated TLS certificate lifecycle management: discovers certificates on Windows, Linux and Java servers, renews them before expiry and deploys them safely with rollback.',
@@ -21,7 +21,7 @@ const product = {
     problem:
       'Expired TLS certificates cause outages. In many organisations renewals are manual, certificates are spread across many servers and teams, server credentials live in scattered places, and there is no reliable record of what changed.',
     approach:
-      'CDM (Certificate Deployment Manager) logs in to each server, reads the certificate on every managed HTTPS binding, obtains a replacement when it falls due, and installs it through a controlled pipeline that backs up, verifies and rolls back on failure.',
+      'Certivane logs in to each server, reads the certificate on every managed HTTPS binding, obtains a replacement when it falls due, and installs it through a controlled pipeline that backs up, verifies and rolls back on failure.',
     outcome:
       'Certificates are renewed before they expire, deployments are verified on the live endpoint, and every action is recorded in a tamper-evident audit log.',
   },
@@ -62,7 +62,7 @@ const product = {
   security: [
     { title: 'Vaulted credentials', description: 'Server logins are fetched from CyberArk by alias and kept in memory only for the run.' },
     { title: 'Keys kept out of storage', description: 'State files hold certificate identity, never private keys. Certificate bundles exist in memory and as a short-lived file on the target, deleted after install.' },
-    { title: 'Restricted server access', description: 'On Linux, CDM runs through a single, tightly validated script that accepts whitelisted data only, with fixed service commands and allowed certificate paths.' },
+    { title: 'Restricted server access', description: 'On Linux, Certivane runs through a single, tightly validated script that accepts whitelisted data only, with fixed service commands and allowed certificate paths.' },
     { title: 'Tamper-evident audit log', description: 'Each action is appended to a hash-chained log, so any later change to the record can be detected.' },
   ],
 
@@ -74,12 +74,13 @@ const product = {
   },
 
   faqs: [
-    { question: 'Which servers does CDM support?', answer: 'Windows servers running IIS or using the Windows certificate store, Linux servers running Apache or Nginx, and Java applications using JKS or PKCS#12 keystores.' },
-    { question: 'Does CDM handle OV and EV certificates?', answer: 'Yes. DV certificates can be issued automatically through ACME. OV and EV certificates are approved through your certificate authority as usual, then CDM deploys them through the same pipeline.' },
-    { question: 'What happens if a deployment fails?', answer: 'If a step fails before installation, the server is left untouched. If it fails after installation, CDM restores the previous certificate and verifies it, and records the outcome in the audit log.' },
+    { question: 'Which servers does Certivane support?', answer: 'Windows servers running IIS or using the Windows certificate store, Linux servers running Apache or Nginx, and Java applications using JKS or PKCS#12 keystores.' },
+    { question: 'Does Certivane handle OV and EV certificates?', answer: 'Yes. DV certificates can be issued automatically through ACME. OV and EV certificates are approved through your certificate authority as usual, then Certivane deploys them through the same pipeline.' },
+    { question: 'What happens if a deployment fails?', answer: 'If a step fails before installation, the server is left untouched. If it fails after installation, Certivane restores the previous certificate and verifies it, and records the outcome in the audit log.' },
   ],
 
   related: ['open-banking'],
+  seo: { title: 'Certivane — automated TLS certificate management' },
   cta: { demo: false },
   lastReviewed: '2026-11-18',
   contentOwner: 'TBC (product owner)', // internal only, not rendered

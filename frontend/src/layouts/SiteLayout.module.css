@@ -5,8 +5,9 @@
   z-index: 100;
   padding: 10px 16px;
   border-radius: var(--radius-md);
-  background: var(--color-white);
+  background: var(--color-paper-0);
   color: var(--color-text-900);
+  box-shadow: 0 0 0 2px var(--color-accent);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);

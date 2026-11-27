@@ -6,10 +6,10 @@ The site now presents two real ANAYA products. Their content was written from ea
 
 | # | Product | Slug / file | Domain | Technologies | Status shown |
 |---|---|---|---|---|---|
-| 1 | ANAYA Open Banking | `open-banking` · `src/content/products/open-banking.js` | Financial (secondary: Security & Trust) | Financial Intelligence, Cybersecurity, PKI | In development |
-| 2 | ANAYA CDM (Certificate Deployment Manager) | `cdm` · `src/content/products/cdm.js` | Security & Trust | PKI, Cybersecurity | In development |
+| 1 | Linqora | `open-banking` · `src/content/products/open-banking.js` | Financial (secondary: Security & Trust) | Financial Intelligence, Cybersecurity, PKI | In development |
+| 2 | Certivane (Certificate Deployment Manager, "CDM") | `cdm` · `src/content/products/cdm.js` | Security & Trust | PKI, Cybersecurity | In development |
 
-## 1. ANAYA Open Banking
+## 1. Linqora
 
 **Source:** `Open Banking/` (Business_Requirement_Document.md, Functional_Requirement_Specification.md, README.md, backend/app, frontend/src).
 
@@ -29,7 +29,7 @@ A UK Open Banking Third-Party Provider platform offering account information (AI
 
 **Deliberately not claimed:** FCA authorisation (the site states it is a requirement for live use), production bank access, target performance/uptime figures from the BRD, transaction categorisation, webhook handling (signature verification is still a TODO).
 
-## 2. ANAYA CDM
+## 2. Certivane
 
 **Source:** `CDM/` (backend/docs/requirements, backend/docs/ARCHITECTURE.md, SOLUTION_ARCHITECTURE.md, backend/cdm, frontend).
 
@@ -48,9 +48,9 @@ Automated TLS certificate lifecycle management: discover → landing → match �
 
 **Deliberately not claimed:** the AI root-cause agent (proposed only; the Errors screen is a scripted demo), BRD target metrics (e.g. "< 5 minutes for 100 servers"), production scale. The dashboard photo `backend/docs/CDM_Dashboard_demo.jpeg` shows a client environment and **must not** be used on the website.
 
-## 2b. EchoLoop (added 2026-11-21)
+## 2b. TheroGyan (added 2026-11-21 as "EchoLoop", renamed 2026-11-28)
 
-**Source:** `docs/EchoLoop pitch deck (2).pptx` (pre-seed investor deck, Nov 2026). **File:** `src/content/products/echoloop.js`. Domain: Social. Technologies: Social Sentiment, AI & ML. Status: **Pilot** (confirmed by ANAYA). Order 1 (lead product on Home and Products).
+**Source:** `docs/EchoLoop pitch deck (2).pptx` (pre-seed investor deck, Nov 2026). **File:** `src/content/products/therogyan.js`. Domain: Social. Technologies: Social Sentiment, AI & ML. Status: **Pilot** (confirmed by ANAYA). Order 1 (lead product on Home and Products).
 
 AI-assisted replies at scale: comments on six platforms are grouped by theme, one grounded answer is drafted per group, a named person approves it, and it is delivered as a personal reply under each comment. EchoCore (own statistical models) handles fair voice weighting, emotions, crisis early warning, coordination detection and reply priority.
 
@@ -64,7 +64,7 @@ AI-assisted replies at scale: comments on six platforms are grouped by theme, on
 | Fair voice weighting, eight emotions, crisis early warning, coordination detection | 6 |
 | Enterprises can bring their own LLM | 11, 13 |
 | Four audiences (creators, agencies, brands, PR) and their one-liners | 8 |
-| Command-centre screenshot (demo workspace) → `public/images/products/echoloop/command-centre.png` | 5 |
+| Command-centre screenshot (demo workspace) → `public/images/products/therogyan/command-centre.png` | 5 |
 
 **Deliberately not used:** market size, financial plan, the funding ask, competitor price tables, pricing and the trial offer, ownership structure (EchoLoop Ltd), team biographies.
 
@@ -74,10 +74,25 @@ New page `/build-with-us` (content in `src/content/build.js`), in the main menu 
 
 ## 3. Open points for ANAYA
 
-1. Confirm product names ("ANAYA Open Banking", "ANAYA CDM") and status "In development".
+1. Confirm product names ("Linqora", "Certivane") and status "In development".
 2. Approve the wording in both files (then remove the [DRAFT] header comment).
-3. Resolved: EchoLoop is AI-led (AI & ML, Social Sentiment), so the "AI product company" positioning now has a flagship.
-4. Resolved: the Social domain now has EchoLoop.
-6. EchoLoop: confirm whether to link to an EchoLoop website or demo-booking page (`externalUrl`), and approve the wording.
+3. Resolved: TheroGyan is AI-led (AI & ML, Social Sentiment), so the "AI product company" positioning now has a flagship.
+4. Resolved: the Social domain now has TheroGyan.
+6. TheroGyan: confirm whether to link to a TheroGyan website or demo-booking page (`externalUrl`), and approve the wording.
 7. Client logos: the deck lists Barclays, Lloyds, TSB and J.P. Morgan as team members' past employers. The temporary "Our Clients" strip was kept at ANAYA's request; confirm these are ANAYA clients with permission before launch.
 5. Product screenshots (cleaned of client data) can be added through `media.hero` / `media.gallery`.
+
+## 4. Temporary product names (2026-11-21)
+
+At ANAYA's request "ANAYA" was removed from the product names, and the two internal projects were given **temporary working names**:
+
+| Project | Temporary name | Why | Slug (unchanged) |
+|---|---|---|---|
+| Open Banking | **Linqora** | "Linq": linking a customer's bank accounts and payments | `open-banking` |
+| CDM | **Certivane** | "Certi" (certificates) + "vane" (steering the renewal flow) | `cdm` |
+
+A web search found no existing product or company with either exact name (Nov 2026). This is **not** a trademark clearance: run UK IPO / EUIPO / USPTO and domain checks before adopting either name permanently. Slugs are kept so page URLs stay stable while the names are temporary.
+
+## 5. Rename: EchoLoop → TheroGyan (2026-11-28)
+
+At ANAYA's request the product is now **TheroGyan** (`src/content/products/therogyan.js`, slug `therogyan`, screenshot in `public/images/products/therogyan/`). The old URL `/products/echoloop` redirects permanently (301) to `/products/therogyan` through `redirectFrom: ['echoloop']`: in `.htaccess` for both the live build and the `/v2` test copy, and in the app itself as a fallback. The model layer keeps its name, **EchoCore**; rename it too if it should match the product.

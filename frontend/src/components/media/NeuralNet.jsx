@@ -40,6 +40,8 @@ export default function NeuralNet({ layers: layerSpec, className }) {
     };
     const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
     const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    // Theme-dependent colours (html[data-theme="light"])
+    let light = document.documentElement.dataset.theme === 'light';
 
     function build() {
       s = 11;
@@ -98,7 +100,7 @@ export default function NeuralNet({ layers: layerSpec, className }) {
       for (const e of edges) {
         const a = pos(e.a);
         const b = pos(e.b);
-        ctx.strokeStyle = rgba(e.a.color, 0.09 + e.heat * 0.4);
+        ctx.strokeStyle = rgba(e.a.color, (light ? 0.14 : 0.09) + e.heat * 0.4);
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -128,7 +130,7 @@ export default function NeuralNet({ layers: layerSpec, className }) {
         ctx.beginPath();
         ctx.arc(x, y, 6, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = rgba([235, 245, 255], 0.95);
+        ctx.fillStyle = light ? rgba([47, 91, 234], 0.95) : rgba([235, 245, 255], 0.95);
         ctx.beginPath();
         ctx.arc(x, y, 2, 0, Math.PI * 2);
         ctx.fill();
@@ -146,7 +148,7 @@ export default function NeuralNet({ layers: layerSpec, className }) {
             ctx.arc(x, y, r + 10 * n.act, 0, Math.PI * 2);
             ctx.fill();
           }
-          ctx.fillStyle = '#0a0f1c';
+          ctx.fillStyle = light ? '#ffffff' : '#0a0f1c';
           ctx.strokeStyle = rgba(n.layer === last ? VIOLET : n.color, 0.55 + n.act * 0.45);
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -228,11 +230,18 @@ export default function NeuralNet({ layers: layerSpec, className }) {
     io.observe(canvas);
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener('visibilitychange', onVisibility);
+    // Redraw when the theme changes (the still frame needs it too)
+    const themeObserver = new MutationObserver(() => {
+      light = document.documentElement.dataset.theme === 'light';
+      draw();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     canvas.classList.add(styles.ready);
     start();
 
     return () => {
       stop();
+      themeObserver.disconnect();
       ro.disconnect();
       io.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);

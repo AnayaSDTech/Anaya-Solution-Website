@@ -9,6 +9,15 @@ import { site } from '../../src/content/site.js';
 
 const escape = (s) => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
 
+/** Renamed product slugs (redirectFrom in each product file) → current product URL. */
+async function productRedirects() {
+  const list = [];
+  for (const p of await loadPublishedProducts()) {
+    for (const old of p.redirectFrom ?? []) list.push([`products/${old}`, `/products/${p.slug}`]);
+  }
+  return list;
+}
+
 async function legacyRedirects() {
   // Old anaya.uk (WordPress) URLs and renamed product slugs → new URLs
   const list = [
@@ -17,10 +26,7 @@ async function legacyRedirects() {
     ['career', '/careers'],
   ];
   if (!site.features.servicesPage) list.push(['services', '/products']);
-  for (const p of await loadPublishedProducts()) {
-    for (const old of p.redirectFrom ?? []) list.push([`products/${old}`, `/products/${p.slug}`]);
-  }
-  return list;
+  return [...list, ...(await productRedirects())];
 }
 
 const headersBlock = ({ testCopy }) => `<IfModule mod_headers.c>
@@ -99,8 +105,14 @@ ${legacy.map(([from, to]) => `  RewriteRule ^${escape(from)}/?$ ${to} [R=301,L]`
 ${headersBlock({ testCopy: false })}`;
 }
 
-function subfolderHtaccess(base) {
+function subfolderHtaccess(base, renamed) {
   const folder = base.replace(/\//g, '');
+  const renamedRules = renamed.length
+    ? `
+  # 2b. Renamed products → current URL
+${renamed.map(([from, to]) => `  RewriteRule ^${escape(from)}/?$ ${base}${to.replace(/^\//, '')} [R=301,L]`).join('\n')}
+`
+    : '';
   return `# ANAYA Solutions — TEST COPY served from ${base}
 # Upload into public_html/${folder}/. This file only affects ${base}; the rest of
 # the domain (including the current WordPress site) is not touched.
@@ -125,7 +137,7 @@ ErrorDocument 404 ${base}__spa-fallback.html
   # 2. ${base.slice(0, -1)} → ${base}
   RewriteCond %{REQUEST_URI} ^${escape(base.slice(0, -1))}$
   RewriteRule ^ ${base} [R=301,L]
-
+${renamedRules}
   # 3. Canonical URLs have no trailing slash: ${base}about/ → ${base}about
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^(.+)/$ ${base}$1 [R=301,L]
@@ -143,7 +155,10 @@ export async function writeHostConfig({ outDir, base }) {
   const isRoot = base === '/';
   const legacy = isRoot ? await legacyRedirects() : [];
 
-  await writeFile(path.join(outDir, '.htaccess'), isRoot ? rootHtaccess(legacy) : subfolderHtaccess(base));
+  await writeFile(
+    path.join(outDir, '.htaccess'),
+    isRoot ? rootHtaccess(legacy) : subfolderHtaccess(base, await productRedirects()),
+  );
   await writeFile(
     path.join(outDir, 'assets', '.htaccess'),
     `<IfModule mod_headers.c>

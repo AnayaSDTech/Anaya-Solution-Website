@@ -11,6 +11,9 @@ export const getPublishedProducts = () => published;
 
 export const getProductBySlug = (slug) => published.find((p) => p.slug === slug);
 
+/** A product that used to live at this slug (listed in its redirectFrom). */
+export const getProductByPreviousSlug = (slug) => published.find((p) => p.redirectFrom?.includes(slug));
+
 export const getFeaturedProducts = (n = 4) => published.filter((p) => p.featured).slice(0, n);
 
 export const getProductsByDomain = (domain, { includeSecondary = true } = {}) =>

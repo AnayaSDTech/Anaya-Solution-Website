@@ -52,8 +52,14 @@
 .item:hover .logo {
   opacity: 0.95;
 }
+/* Light theme: one dark tone instead of white */
+:global([data-theme='light']) .logo {
+  filter: brightness(0);
+  opacity: 0.55;
+}
 /* Logos whose meaning depends on colour are shown unaltered */
-.original {
+.original,
+:global([data-theme='light']) .original {
   filter: none;
   opacity: 0.85;
 }

@@ -1,7 +1,7 @@
 .frame {
   position: relative;
   border-radius: var(--radius-xl);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   background:
     radial-gradient(ellipse 80% 70% at 70% 20%, rgb(79 125 255 / 0.16), transparent 70%),
     linear-gradient(180deg, var(--color-ink-800), var(--color-ink-900));
@@ -11,13 +11,17 @@
 .svg {
   width: 100%;
   height: auto;
-}.grid line {
-  stroke: rgb(255 255 255 / 0.05);
+}
+.grid line {
+  stroke: color-mix(in srgb, var(--color-white) 5%, transparent);
   stroke-width: 1;
 }
+.nodeFill {
+  fill: var(--color-ink-900);
+}
 .chip {
-  fill: rgb(17 24 41 / 0.9);
-  stroke: rgb(255 255 255 / 0.1);
+  fill: color-mix(in srgb, var(--color-ink-800) 90%, transparent);
+  stroke: color-mix(in srgb, var(--color-white) 10%, transparent);
 }
 .bar {
   fill: rgb(79 125 255 / 0.18);
@@ -57,13 +61,13 @@
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  fill: #c9d0de;
+  fill: var(--color-slate-200);
 }
 .core {
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 600;
-  fill: #f5f7fb;
+  fill: var(--color-white);
 }
 .beam {
   stroke-dasharray: 10 160;
@@ -108,8 +112,8 @@
 
 /* Code (Careers) */
 .window {
-  fill: #111829;
-  stroke: rgb(255 255 255 / 0.1);
+  fill: var(--color-ink-800);
+  stroke: color-mix(in srgb, var(--color-white) 10%, transparent);
 }
 .fileName,
 .lineNo {
@@ -124,7 +128,7 @@
 .code {
   font-family: var(--font-mono);
   font-size: 14px;
-  fill: #c9d0de;
+  fill: var(--color-slate-200);
 }
 .kw {
   fill: #8c6eff;
@@ -140,10 +144,10 @@
   font-style: italic;
 }
 .tx {
-  fill: #c9d0de;
+  fill: var(--color-slate-200);
 }
 .typeCover {
-  fill: #111829;
+  fill: var(--color-ink-800);
   animation: type 9s steps(28, end) infinite both;
 }
 @keyframes type {
@@ -166,6 +170,31 @@
   50% {
     opacity: 0;
   }
+}
+
+/* Light theme: darker strokes and syntax colours so the art reads on white */
+:global([data-theme='light']) .frame {
+  box-shadow: 0 30px 80px -40px rgb(47 91 234 / 0.35);
+}
+:global([data-theme='light']) .nodeFill {
+  fill: #ffffff;
+}
+:global([data-theme='light']) .traveller {
+  fill: var(--color-accent-strong);
+}
+:global([data-theme='light']) .kw {
+  fill: #6d4ae0;
+}
+:global([data-theme='light']) .fn {
+  fill: #2f5bea;
+}
+:global([data-theme='light']) .st {
+  fill: #0b8a76;
+}
+:global([data-theme='light']) .fileName,
+:global([data-theme='light']) .lineNo,
+:global([data-theme='light']) .cm {
+  fill: #7a8499;
 }
 
 @keyframes grow {
