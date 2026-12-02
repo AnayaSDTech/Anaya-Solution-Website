@@ -8,14 +8,25 @@ import path from 'node:path';
 import { root } from './lib/load-content.js';
 import { normaliseBase, deployDirFor } from './lib/base.js';
 
-const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
+const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 const base = normaliseBase(arg('base') ?? process.env.SITE_BASE);
 const isRoot = base === '/';
 const wantZip = process.argv.includes('--zip');
-const env = { ...process.env, SITE_BASE: base };
+// Staging: a root build on a temporary domain (e.g. --site-url=https://xyz.hostingersite.com --test).
+// Pages are noindex, robots.txt blocks crawlers, no sitemap, canonical URLs use that domain.
+const siteUrl = (arg('site-url') ?? process.env.SITE_URL ?? '').replace(/\/+$/, '');
+const isTest = !isRoot || process.argv.includes('--test');
+const isStaging = isRoot && isTest;
+const env = {
+  ...process.env,
+  SITE_BASE: base,
+  ...(siteUrl ? { VITE_SITE_URL: siteUrl } : {}),
+  ...(isTest ? { VITE_TEST_COPY: '1' } : {}),
+};
 const run = (cmd) => execSync(cmd, { cwd: root, env, stdio: 'inherit' });
 
-console.log(`\n▶ Building ANAYA website for base path "${base}"${isRoot ? ' (live site)' : ' (test copy)'}\n`);
+const kind = isStaging ? `staging copy on ${siteUrl || 'a temporary domain'}` : isRoot ? 'live site' : 'test copy';
+console.log(`\n▶ Building ANAYA website for base path "${base}" (${kind})\n`);
 
 // 1. Validate content, build and pre-render
 run('node scripts/validate-content.js');
@@ -36,6 +47,11 @@ if (!isRoot) {
   }
   // The empty app shell React Router generates for non-pre-rendered URLs
   cpSync(path.join(client, 'index.html'), path.join(outDir, '__spa-fallback.html'));
+} else if (isStaging) {
+  // Staging: keep the whole copy out of search engines; no sitemap
+  writeFileSync(path.join(client, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  rmSync(path.join(client, 'sitemap.xml'), { force: true });
+  console.log('robots.txt written (Disallow: /), no sitemap — staging copy');
 } else {
   // Sitemap only for the live site
   const { default: config } = await import('../react-router.config.js');
@@ -43,7 +59,7 @@ if (!isRoot) {
   const paths = (await config.prerender()).filter((p) => p !== '/404');
   const today = new Date().toISOString().slice(0, 10);
   const priority = (p) =>
-    p === '/' ? '1.0' : p.startsWith('/products') ? '0.9' : p.startsWith('/legal') || p === '/accessibility' ? '0.3' : '0.7';
+    p === '/' ? '1.0' : p.startsWith('/products') ? '0.9' : p.startsWith('/legal') ? '0.3' : '0.7';
   writeFileSync(
     path.join(client, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths
@@ -55,13 +71,19 @@ if (!isRoot) {
 
 // 3. Host configuration
 const { writeHostConfig } = await import('./lib/host-config.js');
-const { legacyCount } = await writeHostConfig({ outDir, base });
-console.log(`.htaccess written${isRoot ? ` (${legacyCount} old-URL redirects) + _redirects/_headers` : ` for ${base}`}`);
+const { legacyCount } = await writeHostConfig({ outDir, base, testCopy: isTest });
+console.log(
+  `.htaccess written${isRoot ? ` (${legacyCount} old-URL redirects${isStaging ? ', noindex, no HSTS' : ''}) + _redirects/_headers` : ` for ${base}`}`,
+);
 
 // 4. Optional zip for Hostinger
 if (wantZip) {
   const deployDir = path.join(root, 'deploy');
-  const zipName = isRoot ? 'anaya-website-hostinger.zip' : `anaya-website-hostinger-${base.replace(/\//g, '')}.zip`;
+  const zipName = isStaging
+    ? 'anaya-website-hostinger-staging.zip'
+    : isRoot
+      ? 'anaya-website-hostinger.zip'
+      : `anaya-website-hostinger-${base.replace(/\//g, '')}.zip`;
   const zipPath = path.join(deployDir, zipName);
   const entries = readdirSync(outDir).filter((n) => !['_redirects', '_headers'].includes(n));
   mkdirSync(deployDir, { recursive: true });
@@ -78,7 +100,11 @@ if (wantZip) {
     execFileSync('zip', ['-r', '-q', zipPath, ...entries], { cwd: outDir, stdio: 'pipe' });
   }
   const mb = (statSync(zipPath).size / 1024 / 1024).toFixed(2);
-  const target = isRoot ? 'public_html' : `public_html/${base.replace(/\//g, '')}`;
+  const target = isStaging
+    ? `public_html of ${siteUrl.replace(/^https?:\/\//, '') || 'the temporary site'}`
+    : isRoot
+      ? 'public_html'
+      : `public_html/${base.replace(/\//g, '')}`;
   console.log(`\n✔ Hostinger package: deploy/${zipName} (${mb} MB) — extract into ${target}`);
 }
 

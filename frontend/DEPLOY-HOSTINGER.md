@@ -2,6 +2,26 @@
 
 The website is a static site: plain HTML, CSS, JavaScript and images, with no Node.js server or database. It runs on any Hostinger **Web Hosting** plan (Premium, Business, Cloud) using the normal `public_html` folder.
 
+## Staging copy on a temporary domain (current)
+
+The new site is temporarily deployed to **https://quantum-darkgreen-lapwing-14.hostingersite.com**, at the root of that domain.
+
+**Build:**
+```bash
+cd frontend
+npm run build:hostinger:staging   # creates deploy/anaya-website-hostinger-staging.zip
+npm run preview                   # optional local check at http://localhost:4173/
+```
+
+This build runs at `/` (no `/v2/`), and is kept out of search engines: every page has `noindex, nofollow` (meta tag + `X-Robots-Tag` header), `robots.txt` blocks all crawlers, there is no sitemap and no HSTS header. Canonical and share URLs point at the temporary domain. To use a different temporary domain, change `--site-url=` in the `build:hostinger:staging` script in `package.json`.
+
+**Upload** (hPanel → the temporary website → File Manager → `public_html`):
+1. Delete Hostinger's placeholder files (e.g. the "Coming soon" `index.php`/`default.php`). Turn on **Show hidden files**.
+2. If a previous build is there, delete its `assets` folder.
+3. Upload `anaya-website-hostinger-staging.zip`, **Extract** into `public_html` itself (`index.html` and `.htaccess` directly inside), then delete the zip.
+
+**When the site goes live on anaya.uk**, build with `npm run build:hostinger` (no `--test`, canonical `https://anaya.uk`, sitemap, HSTS) and follow "Live site at anaya.uk" below.
+
 ## Test copy at anaya.uk/v2 (WordPress stays live)
 
 Use this to review the new site on the real server before it replaces WordPress.

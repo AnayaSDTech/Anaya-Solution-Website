@@ -23,6 +23,4 @@ export const footerCompany = [
 export const footerLegal = [
   { label: 'Privacy', to: '/legal/privacy' },
   { label: 'Cookies', to: '/legal/cookies' },
-  { label: 'Terms', to: '/legal/terms' },
-  { label: 'Accessibility', to: '/accessibility' },
-];
+  { label: 'Terms', to: '/legal/terms' },];

@@ -99,7 +99,7 @@ if (site.registeredOffice === 'TBC') blockers.push('Registered office address (s
 if (site.registeredIn === 'TBC') blockers.push('Place of registration (src/content/site.js → registeredIn)');
 const { legalDocs } = await load('src/content/legal.js');
 for (const [key, doc] of Object.entries(legalDocs)) {
-  if (!doc.sections?.length) blockers.push(`Approved legal text for "${doc.title}" (src/content/legal.js → ${key})`);
+  if (!doc.sections?.length && !doc.markdown) blockers.push(`Approved legal text for "${doc.title}" (src/content/legal.js → ${key})`);
 }
 
 // ---- Report ----

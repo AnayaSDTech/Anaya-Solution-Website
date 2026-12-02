@@ -12,7 +12,6 @@ export default [
     route('careers', 'routes/careers.jsx'),
     route('contact', 'routes/contact.jsx'),
     route('legal/:doc', 'routes/legal.jsx'),
-    route('accessibility', 'routes/accessibility.jsx'),
     route('*', 'routes/not-found.jsx'),
   ]),
 ];

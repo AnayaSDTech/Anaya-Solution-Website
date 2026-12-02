@@ -11,6 +11,7 @@
     "build": "node scripts/build-site.js",
     "build:hostinger": "node scripts/build-site.js --zip",
     "build:hostinger:v2": "node scripts/build-site.js --base=/v2/ --zip",
+    "build:hostinger:staging": "node scripts/build-site.js --site-url=https://quantum-darkgreen-lapwing-14.hostingersite.com --test --zip",
     "preview": "node scripts/serve.js",
     "preview:v2": "node scripts/serve.js --base=/v2/",
     "validate": "node scripts/validate-content.js",

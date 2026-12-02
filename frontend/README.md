@@ -79,5 +79,5 @@ The build writes host configuration into `build/client/`:
 
 `npm run validate:launch` lists what is still missing:
 - Registered office address and place of registration (`src/content/site.js`). These are a UK legal requirement.
-- Approved Privacy, Cookie, Terms and Accessibility texts (`src/content/legal.js`). Until then, those pages show a "being finalised" notice.
+- Legal review of the Privacy Policy, Cookie Policy and Terms of Service (`src/content/legal-docs/`). The Accessibility Statement page has been removed for now (not legally required for a private company); see the note in `src/content/legal.js` to add it back.
 - Temporary content to replace: four placeholder products and the client logos.

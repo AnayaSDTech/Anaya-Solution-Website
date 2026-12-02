@@ -22,7 +22,6 @@ export default {
       '/legal/privacy',
       '/legal/cookies',
       '/legal/terms',
-      '/accessibility',
       '/404',
     ];
     if (site.features.servicesPage) paths.push('/services');

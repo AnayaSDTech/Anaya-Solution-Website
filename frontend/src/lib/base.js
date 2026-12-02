@@ -7,5 +7,5 @@ export const BASE_URL = import.meta.env.BASE_URL || '/';
 export const withBase = (path) =>
   !path || /^(https?:|mailto:|tel:|#|data:)/.test(path) ? path : `${BASE_URL}${String(path).replace(/^\/+/, '')}`;
 
-/** True for a subfolder test copy: pages are marked noindex. */
-export const isTestCopy = BASE_URL !== '/';
+/** True for a test copy (a subfolder build, or a staging build on a temporary domain): pages are marked noindex. */
+export const isTestCopy = BASE_URL !== '/' || import.meta.env.VITE_TEST_COPY === '1';

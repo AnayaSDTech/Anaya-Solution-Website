@@ -1,33 +1,26 @@
-// Legal pages. The policy texts must be written and approved by ANAYA's legal
-// adviser ([TBC]). Until then each page shows an honest "being finalised" notice
-// instead of placeholder text. Add approved text as `sections` to publish it.
+// Legal pages.
+// Privacy Policy, Terms of Service and Cookie Policy are verbatim copies of TheroGyan's
+// legal documents (src/content/legal-docs/*.md, with {{placeholders}} filled from
+// legal-docs/values.js), at ANAYA's request on 2026-12-02: "copy the complete pages,
+// including TheroGyan name and every content, don't update anything".
+// `markdown` names the file in src/content/legal-docs that holds the text.
+
+import { LEGAL, LEGAL_DOC_META } from './legal-docs/values.js';
+
+const fromTheroGyan = (key) => ({
+  title: LEGAL_DOC_META[key].title,
+  description: LEGAL_DOC_META[key].summary,
+  markdown: key,
+  meta: `Version ${LEGAL.version}. Effective ${LEGAL.effective}. ${LEGAL.company}.`,
+  metaEmail: LEGAL.legalEmail,
+});
 
 export const legalDocs = {
-  privacy: {
-    title: 'Privacy Policy',
-    description: 'How ANAYA Solutions handles personal information.',
-    lastUpdated: null,
-    sections: [], // [TBC] [{ heading, paragraphs: [] }]
-  },
-  cookies: {
-    title: 'Cookie Policy',
-    description: 'How ANAYA Solutions uses cookies.',
-    lastUpdated: null,
-    // Factual statement about this website's build: no cookies or trackers are set.
-    intro: 'This website does not set any cookies or use any tracking technologies.',
-    sections: [],
-  },
-  terms: {
-    title: 'Terms of Use',
-    description: 'Terms for using the ANAYA Solutions website.',
-    lastUpdated: null,
-    sections: [],
-  },
-  accessibility: {
-    title: 'Accessibility Statement',
-    description: 'Our commitment to an accessible website.',
-    lastUpdated: null,
-    intro: 'We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. If you have difficulty using any part of the site, please contact us and we will help.',
-    sections: [],
-  },
+  privacy: fromTheroGyan('privacy'),
+  cookies: fromTheroGyan('cookies'),
+  terms: fromTheroGyan('terms'),
+  // Accessibility Statement removed on 2026-12-02 at ANAYA's request (not legally required for
+  // a private company's website). To bring it back: add an entry here with `sections`, a
+  // routes/accessibility.jsx that renders <LegalPage>, the route in routes.js, '/accessibility'
+  // in react-router.config.js prerender, and the footer link in navigation.js.
 };

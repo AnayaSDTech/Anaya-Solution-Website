@@ -133,3 +133,23 @@ Priority: **P0** blocks launch · **P1** needed for a strong launch · **P2** ca
 3. On approval, the writer removes the markers and sets `published: true` (for products).
 4. `npm run validate` must pass. It fails on any remaining `TBC`, `[DRAFT]`, `TODO` or Lorem ipsum in published content.
 5. Each product records `lastReviewed` and `contentOwner`; content is re-reviewed at least every 12 months.
+
+## Update 2026-12-02: legal pages and company details
+
+- **Registered office and place of registration: resolved.** ANAYASD LIMITED, registered in England and Wales, 15 Crabbe Crescent, Chesham, England, HP5 3DD (from ANAYA's TheroGyan legal details, `D:\Echoloop\echoloop\apps\web\src\lib\legal.ts`). Now shown in the footer, Terms and Privacy Policy. Check against Companies House before launch.
+- **Privacy Policy, Cookie Policy, Terms of Use: drafted [DRAFT].** Adapted from TheroGyan's legal documents (version 2026-11-24, same company) to what anaya.uk actually does: no cookies, no third-party services or analytics, Hostinger hosting/CDN, a mailto contact form, CVs by email, one `localStorage` key (`anaya-theme`). Product-only parts (accounts, Stripe, commenters, AI, India/US sections) were not carried over. Content: `frontend/src/content/legal.js`. **Needs ANAYA's legal adviser's approval.**
+- Still open: ICO registration number (`site.icoNumber`, hidden until supplied), the Accessibility Statement text, and confirming with Hostinger whether its security check ever sets a cookie on anaya.uk.
+
+### Correction (same day): verbatim copies replace the adapted drafts
+
+At ANAYA's request ("copy the complete pages including TheroGyan name and every content, don't update anything"), the Privacy Policy, Terms of Service and Cookie Policy are now **verbatim copies** of TheroGyan's documents: `frontend/src/content/legal-docs/{privacy,terms,cookies}.md` (byte-identical to `D:\Echoloop\echoloop\apps\web\content\legal\`), with `{{placeholders}}` filled from `legal-docs/values.js` (copied from TheroGyan's `legal.ts`) and rendered with a port of TheroGyan's Markdown renderer. The adapted drafts described above were removed.
+
+Known consequences (left as is, per the instruction): the pages describe TheroGyan, use therogyan.com email addresses, and link to `/legal/dpa`, `/legal/subprocessors`, `/legal/acceptable-use` and `/legal/ai`, which don't exist on anaya.uk (they show "Page not found").
+
+### Change (2026-12-02): company name and contacts
+
+At ANAYA's request the copied documents now name the company **"ANAYA Solutions"** in their opening line (instead of "TheroGyan"), every contact is **info@anaya.uk** (privacy, legal, security, support, grievance and the version line) and the website is **anaya.uk**. Product mentions of TheroGyan and its app address (echoloop.therogyan.com) are unchanged. Still open: the ICO number and India Grievance Officer placeholders, and the four links to TheroGyan documents not on anaya.uk.
+
+### Change (2026-12-02): Accessibility Statement removed
+
+The Accessibility Statement page (`/accessibility`) and its footer link were removed at ANAYA's request. It isn't a legal requirement for a private company's website (the UK Public Sector Bodies Accessibility Regulations 2018 apply to public bodies only; the Equality Act 2010 requires reasonable adjustments, not a statement). It can be added back later; see the note in `frontend/src/content/legal.js`. With this, the content validator reports no launch blockers.

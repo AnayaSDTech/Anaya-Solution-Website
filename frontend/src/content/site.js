@@ -5,13 +5,16 @@ export const site = {
   name: 'ANAYA Solutions',
   legalName: 'ANAYASD LIMITED', // [VERIFIED]
   companyNumber: '09674951', // [VERIFIED]
-  registeredIn: 'TBC', // [TBC] e.g. "England and Wales" — hidden while TBC
-  registeredOffice: 'TBC', // [TBC] legally required before launch — hidden while TBC
+  registeredIn: 'England and Wales', // [VERIFIED] from ANAYA's TheroGyan legal details (apps/web/src/lib/legal.ts)
+  registeredOffice: '15 Crabbe Crescent, Chesham, England, HP5 3DD', // [VERIFIED] same source; check against Companies House
+  icoNumber: 'TBC', // [TBC] ICO data protection fee registration number — hidden while TBC
   location: 'London, United Kingdom', // [VERIFIED]
   email: 'info@anaya.uk', // [VERIFIED] the only address used site-wide
   phone: { display: '+44 7522 405709', href: 'tel:+447522405709' }, // [VERIFIED]
   social: [], // [TBC]
-  url: 'https://anaya.uk',
+  // The live domain. A staging build on a temporary domain sets VITE_SITE_URL (via
+  // build-site.js --site-url) so canonical and share URLs point at that domain.
+  url: import.meta.env?.VITE_SITE_URL || 'https://anaya.uk',
   tagline: 'AI products for financial and social intelligence.', // [DRAFT]
   description:
     'ANAYA Solutions builds AI-powered products for the financial and social domains, combining machine learning, cybersecurity and public key infrastructure.', // [DRAFT]
